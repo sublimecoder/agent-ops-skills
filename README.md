@@ -4,7 +4,7 @@ Two free skills for running coding agents on a team codebase, plus one small hoo
 
 - **`overnight-run`**: for a session you leave running when you go to bed. The agent asks every question it needs before you leave, in at most two dialogs. Then it works until its list is empty without ever stopping on a question, parks merges and other risky actions for the morning, and leaves a report.
 - **`ci-triage`**: gives every red CI run one verdict (REAL, INFRA, TIMEOUT-CANCEL, KNOWN-FLAKE, PRE-EXISTING or CANCELLED) with evidence, before anyone reruns it or calls it a flake. It says when a rerun is allowed and when main is broken for everyone.
-- **`away-merge-guard` hook**: while `~/.claude/away.lock` exists, it refuses `gh pr merge` and `gh pr ready` in every Claude Code session on the machine. `overnight-run` takes that lock when it starts and removes its line when you're back.
+- **`away-merge-guard` hook**: while `~/.claude/away.lock` exists, it refuses `gh pr merge`, `gh pr ready` and the `gh api` calls that merge, mark ready or turn on auto-merge, in every Claude Code session on the machine. `overnight-run` takes that lock when it starts and removes its line when you're back. It stops an agent that forgets the rule, not one trying to get around it: for a hard guarantee, require a human review in branch protection.
 
 Neither skill merges, deploys or reruns CI on its own.
 

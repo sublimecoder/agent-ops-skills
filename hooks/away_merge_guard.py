@@ -13,8 +13,14 @@ import os
 import re
 import sys
 
-# shortcut: matches the gh CLI only, not `gh api .../merge` or a web merge; widen if an agent routes around it.
-BLOCKED = re.compile(r"\bgh\s+pr\s+(merge|ready)\b")
+# A guardrail against an agent forgetting the rule, not a boundary against one evading it:
+# shell or `gh alias` aliases, other clients and the web UI get through. For a hard
+# guarantee, require a human review in branch protection.
+BLOCKED = re.compile(
+    r"\bgh\s+pr\s+(?:(?:-R|--repo)(?:\s+|=)\S+\s+)?(?:merge|ready)\b"
+    r"|\bgh\s+api\b.*(?:/pulls/\d+/merge\b|mergePullRequest|markPullRequestReadyForReview"
+    r"|enablePullRequestAutoMerge)",
+    re.S)
 MESSAGE = ("Blocked: an away run holds {lock}, so merges and ready-for-review wait for the user. "
            "Park this as a one-line command in the run's report and take the next task.")
 
@@ -42,6 +48,12 @@ def self_test():
         open(lock, "w").write("ledger\n")
         assert run("gh pr merge 12 --squash") == 2, "lock: merge blocked"
         assert run("cd repo && gh  pr ready 12") == 2, "lock: ready blocked"
+        assert run("gh pr --repo o/r merge 12") == 2, "lock: --repo before merge blocked"
+        assert run("gh pr -R o/r ready 12") == 2, "lock: -R before ready blocked"
+        assert run("gh api -X PUT repos/o/r/pulls/12/merge") == 2, "lock: REST merge blocked"
+        assert run("gh api graphql -f query='mutation { mergePullRequest(input: {}) { clientMutationId } }'") == 2, "lock: GraphQL merge blocked"
+        assert run("gh api graphql -f query='mutation { enablePullRequestAutoMerge(input: {}) { clientMutationId } }'") == 2, "lock: auto-merge blocked"
+        assert run("gh api repos/o/r/pulls/12") == 0, "lock: REST read allowed"
         assert run("gh pr view 12 --json state") == 0, "lock: reads allowed"
         assert run("git push origin HEAD") == 0, "lock: push allowed"
         assert verdict("not a dict", lock)[0] == 0, "bad payload fails open"
