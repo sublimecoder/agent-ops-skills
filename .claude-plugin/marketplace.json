@@ -1,0 +1,17 @@
+{
+  "name": "agent-ops-skills",
+  "description": "Skills for running coding agents on a team codebase.",
+  "owner": {
+    "name": "Jared Smith",
+    "url": "https://sublimecoding.com"
+  },
+  "plugins": [
+    {
+      "name": "agent-ops-skills",
+      "source": "./",
+      "description": "overnight-run (questions first, then work until morning, merges locked) and ci-triage (a verdict for every red CI run before any rerun).",
+      "version": "1.0.0",
+      "license": "MIT"
+    }
+  ]
+}

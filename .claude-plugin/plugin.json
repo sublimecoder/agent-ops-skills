@@ -1,0 +1,13 @@
+{
+  "name": "agent-ops-skills",
+  "version": "1.0.0",
+  "description": "Skills for running coding agents on a team codebase: overnight-run asks every question before you leave and parks merges behind a lock, and ci-triage gives every red CI run a verdict before anyone reruns it.",
+  "author": {
+    "name": "Jared Smith",
+    "url": "https://sublimecoding.com"
+  },
+  "homepage": "https://github.com/sublimecoder/agent-ops-skills",
+  "repository": "https://github.com/sublimecoder/agent-ops-skills",
+  "license": "MIT",
+  "keywords": ["claude-code", "agents", "overnight", "unattended", "ci", "flaky-tests", "merge-queue", "github-actions"]
+}
