@@ -16,4 +16,8 @@ jobs:
         with:
           python-version: "3.x"
       - name: Self-test (stdlib only, no network)
-        run: python -I hooks/away_merge_guard.py --self-test
+        shell: bash
+        run: |
+          python -I hooks/away_merge_guard.py --self-test
+          python -I skills/codebase-tuneup/scripts/ci.py --self-test
+          python -I skills/codebase-tuneup/scripts/waits.py --self-test

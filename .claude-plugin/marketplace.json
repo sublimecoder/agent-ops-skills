@@ -9,8 +9,8 @@
     {
       "name": "agent-ops-skills",
       "source": "./",
-      "description": "overnight-run (questions first, then work until morning, merges locked) and ci-triage (a verdict for every red CI run before any rerun).",
-      "version": "1.0.0",
+      "description": "overnight-run (questions first, then work until morning, merges locked) and ci-triage (a verdict for every red CI run before any rerun) and codebase-tuneup (one measured maintenance job per run).",
+      "version": "1.1.0",
       "license": "MIT"
     }
   ]
