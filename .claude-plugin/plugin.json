@@ -1,7 +1,7 @@
 {
   "name": "agent-ops-skills",
-  "version": "1.0.0",
-  "description": "Skills for running coding agents on a team codebase: overnight-run asks every question before you leave and parks merges behind a lock, and ci-triage gives every red CI run a verdict before anyone reruns it.",
+  "version": "1.1.0",
+  "description": "Skills for running coding agents on a team codebase: overnight-run asks every question before you leave and parks merges behind a lock, and ci-triage gives every red CI run a verdict before anyone reruns it, and codebase-tuneup runs one measured maintenance job at a time.",
   "author": {
     "name": "Jared Smith",
     "url": "https://sublimecoding.com"
